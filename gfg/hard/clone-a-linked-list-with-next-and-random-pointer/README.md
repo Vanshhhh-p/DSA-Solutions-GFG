@@ -59,7 +59,7 @@ Node 7 points to NULL as its NEXT and NULL as its RANDOM.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T10:33:54.261Z  
+**Submitted:** 2026-12-02T10:34:56.237Z  
 
 ```java
 /* Structure of Linked List Node
