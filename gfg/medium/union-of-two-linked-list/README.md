@@ -1,0 +1,70 @@
+# Union of Two Linked Lists
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
+
+## Problem
+
+Given two singly linked lists, create a new linked list that contains the union of elements present in both lists. Each element should appear only once in the resulting list (no duplicates allowed). The order of elements in the resulting list should be:
+
+- First, include elements from the first list in the order they appear.
+- Then include elements from the second list that were not already included, in their original order.
+
+ **Examples:** 
+
+```
+Input: head1 = [9, 6, 4, 2, 3, 8], head2 = [1, 2, 8, 6, 2]
+
+Output: 9 -> 6 -> 4 -> 3 -> 8 -> 1 -> 2
+
+Explanation: All the distinct numbers from two lists. 
+``` ```
+Input: head1 = [1, 5, 1, 2, 2, 5], head2 = [4, 5, 6, 7, 1]
+ 
+Output: 1 -> 5 -> 2 -> 4 -> 6 -> 7
+
+Explanation: All the distinct numbers from two lists.
+```
+
+## Solution
+
+**Language:** Java  
+**Runtime:** 1.68 s  
+**Memory:** N/A  
+**Submitted:** 2026-12-21T07:22:57.029Z  
+
+```java
+class Solution {
+    public Node makeUnion(Node head1, Node head2) {
+        HashSet<Integer> set = new HashSet<>();
+
+        Node dummy = new Node(-1);
+        Node tail = dummy;
+
+        Node temp = head1;
+
+        while (temp != null) {
+            if (set.add(temp.data)) {
+                tail.next = new Node(temp.data);
+                tail = tail.next;
+            }
+            temp = temp.next;
+        }
+
+        temp = head2;
+
+        while (temp != null) {
+            if (set.add(temp.data)) {
+                tail.next = new Node(temp.data);
+                tail = tail.next;
+            }
+            temp = temp.next;
+        }
+
+        return dummy.next;
+    }
+}
+```
+
+---
+
+[View on GeeksforGeeks](https://practice.geeksforgeeks.org/problems/union-of-two-linked-list/1)
