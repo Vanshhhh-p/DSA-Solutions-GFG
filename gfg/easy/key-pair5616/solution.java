@@ -1,26 +1,15 @@
-import java.util.Arrays;
-
 class Solution {
     boolean twoSum(int arr[], int target) {
-        Arrays.sort(arr);
-
-        int i = 0;
-        int j = arr.length - 1;
-
-        while (i < j) {
-            int sum = arr[i] + arr[j];
-
-            if (sum == target) {
+        Map<Integer, Integer> map = new HashMap<>();
+        
+        for (int i = 0; i < arr.length; i++) {
+            int complement = target - arr[i];
+            if (map.containsKey(complement)) {
                 return true;
-            } 
-            else if (sum < target) {
-                i++;
-            } 
-            else {
-                j--;
             }
+            map.put(arr[i] , i);
         }
-
+        
         return false;
     }
 }
