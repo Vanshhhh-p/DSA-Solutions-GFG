@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an array  **arr[]**  of integers and another integer  **target**. Determine if there exist two distinct indices such that the sum of their elements is equal to the target.
+Given an array **arr[]** of integers and another integer **target**. Determine if there exist two distinct indices such that the sum of their elements is equal to the target.
 
  **Examples:** 
 
@@ -12,16 +12,12 @@ Given an array  **arr[]**  of integers and another integer  **target**. Determin
 Input: arr[] = [0, -1, 2, -3, 1], target = -2
 Output: true
 Explanation: arr[3] + arr[4] = -3 + 1 = -2
-```
-
-```
+``` ```
 Input: arr[] = [1, -2, 1, 0, 5], target = 0
 Output: false
 Explanation: None of the pair makes a sum of 0
 
-```
-
-```
+``` ```
 Input: arr[] = [11], target = 11
 Output: false
 Explanation: No pair is possible as only one element is present in arr[]
@@ -30,34 +26,23 @@ Explanation: No pair is possible as only one element is present in arr[]
 ## Solution
 
 **Language:** Java  
-**Runtime:** N/A  
+**Runtime:** 0.32 s  
 **Memory:** N/A  
-**Submitted:** 2026-10-30T17:59:04.691Z  
+**Submitted:** 2027-01-01T08:42:06.461Z  
 
 ```java
-import java.util.Arrays;
-
 class Solution {
     boolean twoSum(int arr[], int target) {
-        Arrays.sort(arr);
-
-        int i = 0;
-        int j = arr.length - 1;
-
-        while (i < j) {
-            int sum = arr[i] + arr[j];
-
-            if (sum == target) {
+        Map<Integer, Integer> map = new HashMap<>();
+        
+        for (int i = 0; i < arr.length; i++) {
+            int complement = target - arr[i];
+            if (map.containsKey(complement)) {
                 return true;
-            } 
-            else if (sum < target) {
-                i++;
-            } 
-            else {
-                j--;
             }
+            map.put(arr[i] , i);
         }
-
+        
         return false;
     }
 }
